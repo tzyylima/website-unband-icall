@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Unban WhatsApp — Icall</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05060a;
+  --accent:#06f6d7;
+  --accent2:#7c5cff;
+  --muted:#98a0b3;
+  --mono:'Share Tech Mono', monospace;
+  --ui:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;
+  background:var(--bg);
+  color:#e6eef6;
+  font-family:var(--ui)
+}
+body{overflow:hidden}
+
+/* TOP */
+.topbar{padding:12px 16px}
+.title-top{font-family:var(--mono);color:var(--accent);font-size:18px}
+
+/* CONTENT */
+.wrap{padding:20px}
+.robot-box{text-align:center;margin-top:20px}
+.robot-face{
+  width:120px;height:120px;
+  margin:auto;border-radius:50%;
+  overflow:hidden
+}
+.robot-face img{width:100%;height:100%;object-fit:cover}
+.robot-title{margin-top:10px;font-weight:600}
+
+.form-label{
+  display:block;
+  margin:16px auto 6px;
+  width:300px;
+  font-size:13px
+}
+.input,select,textarea,.btn{
+  width:300px;
+  margin:auto;
+  display:block;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.08);
+  background:#071018;
+  color:#e6eef6;
+  font-size:14px
+}
+textarea{resize:none}
+.btn{
+  margin-top:18px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+  color:#041018
+}
+.status,.small{
+  width:300px;
+  margin:10px auto;
+  font-size:13px;
+  color:var(--muted);
+  text-align:center
+}
+.footer{
+  margin:30px 0;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted)
+}
+
+/* LOCK */
+#lock{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999
+}
+.lock-box{
+  background:#071018;
+  padding:24px;
+  border-radius:16px;
+  width:90%;
+  max-width:360px;
+  text-align:center
+}
+.lock-box h2{
+  font-family:var(--mono);
+  color:var(--accent)
+}
+.lock-box p{
+  font-size:14px;
+  color:var(--muted)
+}
+.lock-btn{
+  width:100%;
+  margin-top:16px;
+  padding:14px;
+  border-radius:12px;
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#041018
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+  <div class="lock-box">
+    <h2>Akses Terkunci</h2>
+    <p>Silakan join Channel WhatsApp terlebih dahulu.</p>
+    <button class="lock-btn" id="joinBtn">Join Channel WhatsApp</button>
+    <p class="small">Akses terbuka otomatis setelah join.</p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="title-top">Unban WhatsApp by Icall</div>
+</header>
+
+<div class="wrap">
+
+  <div class="robot-box">
+    <div class="robot-face">
+      <img src="https://i.imgur.com/sgIjNk8.jpeg">
+    </div>
+    <div class="robot-title">Unban WhatsApp</div>
+  </div>
+
+  <label class="form-label">Nomor WhatsApp diblokir</label>
+  <input id="nomor" class="input" placeholder="+62xxxxxxxxxx">
+
+  <label class="form-label">Pilih Alasan</label>
+  <select id="alasan" class="input">
+    <option value="">-- Pilih alasan --</option>
+    <option value="spam">Spam</option>
+    <option value="permanen">Blokir Permanen</option>
+    <option value="tinjau">Blokir Permanen Tinjau</option>
+  </select>
+
+  <label class="form-label">Teks Banding</label>
+  <textarea id="pesan" rows="7" class="input"
+    placeholder="Teks banding akan muncul otomatis dan bisa di ubah"></textarea>
+
+  <button class="btn" id="sendBtn">KIRIM BANDING</button>
+
+  <div class="status" id="status"></div>
+  <div class="small">Email akan dibuka otomatis melalui Gmail.</div>
+</div>
+
+<div class="footer">
+  Ini bukan website resmi WhatsApp.<br>
+  Hanya membantu membuat template banding.
+</div>
+
+<script>
+/* LOCK */
+const lock=document.getElementById('lock');
+document.getElementById('joinBtn').onclick=()=>{
+  window.open("https://whatsapp.com/channel/0029VbC5KvC6WaKf7sOZPk1p","_blank");
+  setTimeout(()=>{
+    lock.style.display="none";
+    document.body.style.overflow="auto";
+  },1200);
+};
+
+/* FORM */
+const alasan=document.getElementById('alasan');
+const pesan=document.getElementById('pesan');
+const nomor=document.getElementById('nomor');
+const status=document.getElementById('status');
+
+alasan.addEventListener('change',()=>{
+  const n=nomor.value||'+62xxxxxxxxxx';
+
+  if(alasan.value==='spam'){
+    pesan.value=`Halo Tim WhatsApp,
+
+Akun WhatsApp saya (${n}) diblokir karena terdeteksi spam.
+Saya yakin ini merupakan kesalahan sistem.
+
+Mohon bantuan untuk membuka kembali akun saya.
+
+Terima kasih.`;
+  }
+  else if(alasan.value==='permanen'){
+    pesan.value=`Halo, Yth Kepada Tim bantuan WhatsApp dan Tim asisten kecerdasan Meta (Ai) WhatsApp. Sebelumnya saya ingin bertanya apakah Anda menggunakan kecerdasan buatan (Ai) untuk membantu menjawab pertanyaan yang diajukan oleh pengguna WhatsApp lain juga. Saya ingin mengajukan peninjauan. Namun saya tidak paham, lanjutkan perbincangan ini dengan nomor WhatsApp: ${n}.`;
+  }
+  else if(alasan.value==='tinjau'){
+    pesan.value=`Ciao, caro WhatsApp
+
+Prima di tutto, vorrei presentarmi. Mi chiamo icall, sono il proprietario e utente dell'account WhatsApp ${n}. Vorrei segnalare il mio problema tramite questa email, in modo che il mio messaggio possa essere esaminato e accettato da WhatsApp. Qualche settimana fa, il mio account WhatsApp è stato bloccato definitivamente perché è stato hackerato da una persona irresponsabile. Non riesco ad accedere al mio account WhatsApp a causa del blocco permanente da parte di WhatsApp [https://faq.whatsapp.com/465883178708358/?helpref=uf_share]. Pertanto, vorrei chiedere assistenza per registrare nuovamente il mio account WhatsApp bloccato definitivamente tramite questa email. Ho rispettato l'informativa sulla privacy [https://www.whatsapp.com/legal/privacy-policy] e i termini di servizio dell'applicazione WhatsApp [https://www.whatsapp.com/legal/terms-of-service?lang=id_ID], in modo da poter essere più cauto quando utilizzo WhatsApp.
+
+Spero quindi che WhatsApp elabori immediatamente la mia richiesta di revisione dell'account WhatsApp e mi dia una risposta il prima possibile tramite questa email [https://www.whatsapp.com/contact/?subject=messenger].
+
+Chiedo davvero a WhatsApp di aiutarmi a ripristinare il mio account WhatsApp entro le prossime 48 ore, perché devo contattare la mia famiglia [https://faq.whatsapp.com/]. Le sarei molto grato se potesse aiutarmi.
+
+Un saluto da parte mia a WhatsApp🙏
+
+[icall]`;
+  }
+  else{
+    pesan.value='';
+  }
+});
+
+sendBtn.onclick=()=>{
+  if(!nomor.value||!alasan.value||!pesan.value){
+    status.textContent="Lengkapi semua data terlebih dahulu.";
+    return;
+  }
+
+  const fix=nomor.value.startsWith('+')
+    ? nomor.value
+    : '+62'+nomor.value.replace(/^0/,'');
+
+  const body=pesan.value.replace(/\(.+?\)/,`(${fix})`);
+
+  let subject="";
+  if(alasan.value==="spam"){
+    subject="Banding Akun WhatsApp – Salah Deteksi Spam";
+  }else if(alasan.value==="permanen"){
+    subject="Permintaan agar tindakan pesan ini diatasi oleh Tim kecerdasan Meta AI WhatsApp — dilayani oleh Meta AI serta sistem Meta WhatsApp dan dukungan WhatsApp.";
+  }else if(alasan.value==="tinjau"){
+    subject="Permohonan Peninjauan Ulang Akun WhatsApp";
+  }
+
+  const mail=`mailto:support@whatsapp.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href=mail;
+};
+</script>
+
+</body>
+</html>
